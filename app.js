@@ -9,9 +9,9 @@ const CODE_HASHES = {
 };
 
 const missions = [
-  { eyebrow: 'YOU ARE ALREADY AT THE FIRST STOP', title: 'Ask the Island Treasures cashier', copy: 'You are already at Island Treasures. Ask the cashier for the first Treasure Quest code to unlock your next stop.', destination: 'Island Treasures · cashier', action: 'Ask for code #1', hash: CODE_HASHES.temple, visual: ['stop-one', '★', 'ISLAND TREASURES', 'Temple of Fun'] },
-  { eyebrow: 'YOUR NEXT CLUE IS NEARBY', title: 'Continue to Diamonds International', copy: 'Walk back into Diamonds International and ask the team for the second Treasure Quest code.', destination: 'Diamonds International', action: 'Ask for code #2', hash: CODE_HASHES.diamond, visual: ['stop-two', '◆', 'DIAMONDS', 'International'] },
-  { eyebrow: 'FINAL STOP · CLAIM YOUR PRIZE', title: 'Take the elevator to Island Booty', copy: 'Inside Diamonds, take the elevator downstairs. At Island Booty, ask for the final code, enter it here and show the completed screen.', destination: 'Island Booty · downstairs', action: 'Final code + prize', hash: CODE_HASHES.booty, visual: ['stop-three', '☀', 'ISLAND BOOTY', 'Caribbean Treasures'] }
+  { eyebrow: 'YOU ARE ALREADY AT THE FIRST STOP', title: 'Ask the Island Treasures cashier', copy: 'Ask the cashier for the first Treasure Quest code. Your next stop is Diamonds International, where you can pick up a free charm and bracelet.', destination: 'Island Treasures · cashier', action: 'Ask for code #1', hash: CODE_HASHES.temple, visual: ['stop-one', '★', 'ISLAND TREASURES', 'Temple of Fun'] },
+  { eyebrow: 'YOUR NEXT CLUE IS NEARBY', title: 'Continue to Diamonds International', copy: 'Walk back into Diamonds International and ask the team for the second Treasure Quest code and your free charm and bracelet.', destination: 'Diamonds International', action: 'Code #2 + free gift', hash: CODE_HASHES.diamond, visual: ['stop-two', '◆', 'DIAMONDS', 'International'] },
+  { eyebrow: 'FINAL STOP · CLAIM YOUR PRIZE', title: 'Take the elevator to Island Booty', copy: 'Inside Diamonds, take the elevator downstairs. At Island Booty, ask for the final code and show the completed screen to claim your free souvenir.', destination: 'Island Booty · downstairs', action: 'Final code + souvenir', hash: CODE_HASHES.booty, visual: ['stop-three', '☀', 'ISLAND BOOTY', 'Caribbean Treasures'] }
 ];
 
 const blankState = () => ({ screen: 'welcome', questStep: 0, rewardCode: null, claimed: false });
