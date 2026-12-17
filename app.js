@@ -9,9 +9,24 @@ const CODE_HASHES = {
 };
 
 const missions = [
-  { eyebrow: 'YOU ARE ALREADY AT THE FIRST STOP', title: 'Ask the Island Treasures cashier', copy: 'Ask the cashier for the first Treasure Quest code. Your next stop is Diamonds International, where you can pick up a free charm and bracelet.', destination: 'Island Treasures · cashier', action: 'Ask for code #1', hash: CODE_HASHES.temple, visual: ['stop-one', '★', 'ISLAND TREASURES', 'Temple of Fun'] },
-  { eyebrow: 'YOUR NEXT CLUE IS NEARBY', title: 'Continue to Diamonds International', copy: 'Walk back into Diamonds International and ask the team for the second Treasure Quest code and your free charm and bracelet.', destination: 'Diamonds International', action: 'Code #2 + free gift', hash: CODE_HASHES.diamond, visual: ['stop-two', '◆', 'DIAMONDS', 'International'] },
-  { eyebrow: 'FINAL STOP · CLAIM YOUR PRIZE', title: 'Take the elevator to Island Booty', copy: 'Inside Diamonds, take the elevator downstairs. At Island Booty, ask for the final code and show the completed screen to claim your free souvenir.', destination: 'Island Booty · downstairs', action: 'Final code + souvenir', hash: CODE_HASHES.booty, visual: ['stop-three', '☀', 'ISLAND BOOTY', 'Caribbean Treasures'] }
+  {
+    title: 'Island Treasures',
+    copy: 'Ask the cashier for your first code. A free charm and bracelet are waiting at the next stop, Diamonds.',
+    codeLabel: 'Enter your first code',
+    hash: CODE_HASHES.temple
+  },
+  {
+    title: 'Diamonds International',
+    copy: 'Cross to the entrance by the yellow Breitling panel. Ask the team for your second code and your free gift.',
+    codeLabel: 'Enter your second code',
+    hash: CODE_HASHES.diamond
+  },
+  {
+    title: 'Island Booty',
+    copy: 'Take the elevator down from Diamonds. Ask for the final code at the Island Booty checkout.',
+    codeLabel: 'Enter your final code',
+    hash: CODE_HASHES.booty
+  }
 ];
 
 const blankState = () => ({ screen: 'welcome', questStep: 0, rewardCode: null, claimed: false });
@@ -26,10 +41,9 @@ function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
 function show(id, persist = true) {
   screens.forEach(screen => screen.classList.toggle('active', screen.id === id));
-  const statuses = { welcome: 'Treasure Quest invitation', quest: 'Mission active', reward: 'Reward unlocked' };
-  $('questStatus').textContent = statuses[id] || 'Treasure Quest';
+  $('resetButton').hidden = id === 'welcome';
   if (persist) { state.screen = id; saveState(); }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
 async function digest(value) {
@@ -50,36 +64,41 @@ function makeRewardCode() {
 function renderMission() {
   if (state.questStep >= missions.length) return renderReward();
   const mission = missions[state.questStep];
-  $('questStepLabel').textContent = `MISSION ${state.questStep + 1} OF ${missions.length}`;
+  $('questStepLabel').textContent = `Stop ${state.questStep + 1} of ${missions.length}`;
   $('questProgress').style.width = `${((state.questStep + 1) / missions.length) * 100}%`;
-  $('missionBadge').textContent = `STOP ${state.questStep + 1}`;
-  $('missionEyebrow').textContent = mission.eyebrow;
   $('missionTitle').textContent = mission.title;
   $('missionCopy').textContent = mission.copy;
-  $('missionDestination').textContent = mission.destination;
-  $('missionAction').textContent = mission.action;
-  const visual = $('missionVisual');
-  visual.className = `mission-visual ${mission.visual[0]}`;
-  visual.innerHTML = `<span class="visual-icon">${mission.visual[1]}</span><strong>${mission.visual[2]}</strong><small>${mission.visual[3]}</small>`;
+  $('missionCodeLabel').textContent = mission.codeLabel;
+  $('diamondsPhotos').hidden = state.questStep !== 1;
+  $('diamondsGift').hidden = state.questStep !== 1;
+  $('elevatorPhotos').hidden = state.questStep !== 2;
+  $('arrivalPhotos').hidden = state.questStep !== 2;
   $('missionCode').value = '';
+  $('missionCode').removeAttribute('aria-invalid');
   $('missionMessage').textContent = '';
   show('quest');
 }
 
 function renderReward() {
   $('rewardCode').textContent = makeRewardCode();
-  $('voucherStatus').textContent = state.claimed ? 'SOUVENIR CLAIMED' : 'READY TO CLAIM TODAY';
-  $('claimState').textContent = state.claimed ? 'Claim recorded on this device' : 'Live claim screen';
+  $('voucherStatus').textContent = state.claimed ? 'Souvenir claimed' : 'Ready to claim';
+  $('rewardInstruction').textContent = state.claimed
+    ? 'This device recorded the souvenir as claimed.'
+    : 'Show this screen at the Island Booty checkout for your surprise souvenir.';
   $('claimButton').disabled = state.claimed;
   $('claimButton').textContent = state.claimed ? 'Souvenir already claimed' : 'Staff: mark souvenir as claimed';
   document.querySelector('.voucher').classList.toggle('claimed', state.claimed);
   show('reward');
 }
 
+$('terms').addEventListener('change', () => {
+  if ($('terms').checked) $('welcomeMessage').textContent = '';
+});
+
 $('acceptQuest').addEventListener('click', () => {
   if (!$('terms').checked) {
-    $('openTerms').focus();
-    alert('Please accept the promotion terms to start the Treasure Quest.');
+    $('welcomeMessage').textContent = 'Please accept the promotion terms to start.';
+    $('terms').focus();
     return;
   }
   state.questStep = 0;
@@ -87,19 +106,37 @@ $('acceptQuest').addEventListener('click', () => {
   state.claimed = false;
   saveState();
   renderMission();
+  $('missionTitle').focus({ preventScroll: true });
+});
+
+$('missionCode').addEventListener('input', () => {
+  $('missionCode').removeAttribute('aria-invalid');
+  $('missionMessage').textContent = '';
 });
 
 $('missionForm').addEventListener('submit', async event => {
   event.preventDefault();
+  const input = $('missionCode');
+  const button = $('checkCode');
   const mission = missions[state.questStep];
-  if (!mission || await digest($('missionCode').value) !== mission.hash) {
-    $('missionMessage').textContent = 'That is not the code for this stop. Please ask the team and try again.';
-    return;
+  if (!mission || button.disabled) return;
+
+  button.disabled = true;
+  try {
+    if (await digest(input.value) !== mission.hash) {
+      input.setAttribute('aria-invalid', 'true');
+      $('missionMessage').textContent = 'That code didn’t match. Check with the team and try again.';
+      return;
+    }
+    state.questStep += 1;
+    renderMission();
+    const heading = state.screen === 'reward' ? $('rewardHeading') : $('missionTitle');
+    heading.focus({ preventScroll: true });
+  } catch {
+    $('missionMessage').textContent = 'The code couldn’t be checked. Try reopening the quest in your browser.';
+  } finally {
+    button.disabled = false;
   }
-  $('missionMessage').textContent = state.questStep === missions.length - 1 ? 'Correct — treasure found!' : 'Correct — your next destination is unlocked!';
-  state.questStep += 1;
-  saveState();
-  setTimeout(renderMission, 500);
 });
 
 $('claimButton').addEventListener('click', () => {
@@ -115,6 +152,7 @@ function reset() {
   state = blankState();
   saveState();
   $('terms').checked = false;
+  $('welcomeMessage').textContent = '';
   show('welcome');
 }
 
@@ -129,6 +167,24 @@ function wireDialog(openButton, dialog) {
 
 wireDialog($('openTerms'), $('termsDialog'));
 wireDialog($('openPrivacy'), $('privacyDialog'));
+
+const routePhotoDialog = $('routePhotoDialog');
+const routePhotoEnlarged = $('routePhotoEnlarged');
+
+document.querySelectorAll('.route-photo-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const photo = button.querySelector('img');
+    routePhotoEnlarged.src = photo.src;
+    routePhotoEnlarged.alt = photo.alt;
+    $('routePhotoCaption').textContent = button.closest('figure').querySelector('figcaption').textContent;
+    routePhotoDialog.showModal();
+  });
+});
+
+routePhotoDialog.querySelector('[data-close]').addEventListener('click', () => routePhotoDialog.close());
+routePhotoDialog.addEventListener('click', event => {
+  if (event.target === routePhotoDialog) routePhotoDialog.close();
+});
 
 const resumable = ['welcome', 'quest', 'reward'].includes(state.screen) ? state.screen : 'welcome';
 if (resumable === 'quest') renderMission();

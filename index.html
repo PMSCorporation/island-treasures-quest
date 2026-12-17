@@ -8,63 +8,146 @@
   <title>Island Treasures · Treasure Quest</title>
   <link rel="stylesheet" href="styles.css?v=5" />
   <link rel="stylesheet" href="teaser.css?v=4" />
-  <link rel="stylesheet" href="production.css?v=4" />
+  <link rel="stylesheet" href="production.css?v=7" />
 </head>
 <body>
   <main class="phone-shell">
     <header class="topbar">
-      <div class="network-dot quest-dot" aria-hidden="true"></div>
-      <div><strong>ISLAND TREASURES</strong><span id="questStatus">Treasure Quest invitation</span></div>
-      <button id="resetButton" class="text-button" type="button">Restart</button>
+      <strong>Island Treasures</strong>
+      <button id="resetButton" class="text-button" type="button" hidden>Restart</button>
     </header>
 
     <section id="welcome" class="screen welcome active">
-      <div class="quest-rays" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="island-treasures-logo.jpeg" class="logo" alt="Island Treasures — Temple of Fun" />
-      <p class="eyebrow">OFFICIAL QR + NFC EXPERIENCE</p>
-      <h1>Your Cozumel<br />quest starts here.</h1>
-      <p class="lead">Follow three quick stops inside Plaza Punta Langosta. Pick up a <strong>free charm and bracelet</strong> at Diamonds International and finish the quest to claim a <strong>free souvenir</strong> at Island Booty.</p>
+      <div class="welcome-intro">
+        <div>
+          <p class="eyebrow">Plaza Punta Langosta · Cozumel</p>
+          <h1>Treasure Quest</h1>
+        </div>
+        <img src="island-treasures-logo.jpeg" class="logo" alt="Island Treasures — Temple of Fun" />
+      </div>
+      <img class="welcome-art" src="free-souvenir-teaser.png" alt="A treasure chest by the Caribbean Sea" />
+      <p class="lead">Find three secret codes. Pick up a <strong>free charm and bracelet</strong> at Diamonds International and claim a <strong>free surprise souvenir</strong> at Island Booty.</p>
 
-      <div class="unlocked-promo quest-promo">
-        <img src="free-souvenir-teaser.png" alt="A colorful Cozumel treasure chest by the Caribbean Sea" />
-        <div><strong>FIND THE THREE SECRET CODES</strong><span>Island Treasures · Diamonds · Island Booty</span></div>
+      <div class="welcome-actions">
+        <p class="welcome-free">Free to play · No purchase needed</p>
+        <div class="terms">
+          <input id="terms" type="checkbox" aria-labelledby="termsLabel" />
+          <span id="termsLabel"><label for="terms">I accept the</label> <button id="openTerms" class="inline-link" type="button">promotion terms</button>.</span>
+        </div>
+        <p id="welcomeMessage" class="welcome-message" role="status"></p>
+        <button id="acceptQuest" class="primary" type="button">Start the Treasure Quest</button>
       </div>
 
-      <div class="benefit-row quest-benefits"><span>◉ Family friendly</span><span>🎁 No purchase needed</span></div>
-
       <aside class="wifi-separate" aria-label="Free Wi-Fi information">
-        <span class="wifi-separate-icon" aria-hidden="true">⌁</span>
-        <div><strong>Looking for free Wi-Fi?</strong><p>Ask the Island Treasures team for the separate Wi-Fi access code. This page runs only the Treasure Quest.</p></div>
+        <div><strong>Looking for free Wi-Fi?</strong><p>Ask the team at Island Treasures for the Wi-Fi code.</p></div>
       </aside>
-
-      <button id="acceptQuest" class="primary" type="button">Start the Treasure Quest</button>
-      <label class="terms"><input id="terms" type="checkbox" /> I accept the <button id="openTerms" class="inline-link" type="button">promotion terms</button>.</label>
       <button id="openPrivacy" class="privacy-link" type="button">Privacy notice</button>
     </section>
 
     <section id="quest" class="screen quest">
-      <div class="quest-progress"><span id="questStepLabel">MISSION 1 OF 3</span><div><i id="questProgress"></i></div></div>
+      <div class="quest-progress"><span id="questStepLabel">Stop 1 of 3</span><div aria-hidden="true"><i id="questProgress"></i></div></div>
       <article class="mission-card">
-        <span id="missionBadge" class="mission-badge">STOP 1</span><p class="eyebrow" id="missionEyebrow">YOU ARE AT THE FIRST STOP</p>
-        <h2 id="missionTitle">Ask the Island Treasures cashier</h2><p id="missionCopy">Ask for the first Treasure Quest code to unlock your next stop.</p>
-        <div id="missionVisual" class="mission-visual stop-one" aria-hidden="true"><span class="visual-icon">★</span><strong>ISLAND TREASURES</strong><small>Temple of Fun</small></div>
-        <div class="mission-route"><span>Current stop</span><b id="missionDestination">Island Treasures · cashier</b><em id="missionAction">Ask for code #1</em></div>
+        <h2 id="missionTitle" tabindex="-1">Island Treasures</h2>
+        <p id="missionCopy">Ask the cashier for your first code.</p>
+        <div id="diamondsPhotos" class="route-photos" hidden>
+          <figure class="route-photo route-photo--wide">
+            <button class="route-photo-button" type="button" aria-label="Enlarge the Diamonds entrance photo" aria-haspopup="dialog">
+              <img src="route-photos/diamonds-entrance.jpg" alt="Diamonds International doorway beside a yellow Breitling panel" width="576" height="1024" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Diamonds entrance across from Island Treasures</figcaption>
+          </figure>
+        </div>
+        <div id="elevatorPhotos" class="route-photos" hidden>
+          <ol class="route-photo-grid" aria-label="Find the elevator inside Diamonds">
+            <li>
+              <figure class="route-photo">
+                <button class="route-photo-button" type="button" aria-label="Enlarge the hallway photo" aria-haspopup="dialog">
+                  <img src="route-photos/diamonds-hallway.jpg" alt="Hallway inside Diamonds with a wall-mounted screen next to the elevator" width="576" height="1024" loading="lazy" decoding="async" />
+                </button>
+                <figcaption>Follow the hallway past the screen</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="route-photo">
+                <button class="route-photo-button" type="button" aria-label="Enlarge the upstairs elevator photo" aria-haspopup="dialog">
+                  <img src="route-photos/diamonds-elevator.jpg" alt="Upstairs elevator with an Island Booty sign above the doors" width="576" height="1024" loading="lazy" decoding="async" />
+                </button>
+                <figcaption>Take this elevator down</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+        <form id="missionForm" class="code-card dark">
+          <label id="missionCodeLabel" for="missionCode">Enter your first code</label>
+          <div>
+            <input id="missionCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Code" maxlength="20" aria-describedby="missionMessage" />
+            <button id="checkCode" type="submit">Check code</button>
+          </div>
+          <p id="missionMessage" class="form-message" role="status"></p>
+        </form>
+        <figure id="diamondsGift" class="route-photo route-photo--gift" hidden>
+          <button class="route-photo-button" type="button" aria-label="Enlarge the Diamonds gift photo" aria-haspopup="dialog">
+            <img src="route-photos/diamonds-gift.jpg" alt="Gold-colored bracelet with dangling charms" width="1600" height="1074" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>Free charm and bracelet at Diamonds</figcaption>
+        </figure>
+        <div id="arrivalPhotos" class="route-photos" hidden>
+          <h3>When you step out downstairs</h3>
+          <ol class="route-photo-grid" aria-label="Arrival at Island Booty">
+            <li>
+              <figure class="route-photo">
+                <button class="route-photo-button" type="button" aria-label="Enlarge the downstairs elevator photo" aria-haspopup="dialog">
+                  <img src="route-photos/island-booty-elevator.jpg" alt="Downstairs elevator next to a rack of colorful souvenirs" width="576" height="1024" loading="lazy" decoding="async" />
+                </button>
+                <figcaption>Step out by the souvenir rack</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="route-photo">
+                <button class="route-photo-button" type="button" aria-label="Enlarge the souvenir shop photo" aria-haspopup="dialog">
+                  <img src="route-photos/island-booty-shop.jpg" alt="Island Booty shop with clothing racks and mannequins near the windows" width="576" height="1024" loading="lazy" decoding="async" />
+                </button>
+                <figcaption>Look for the Island Booty shop</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
       </article>
-      <form id="missionForm" class="code-card dark"><label for="missionCode">Enter the secret code at this stop</label><div><input id="missionCode" autocomplete="one-time-code" autocapitalize="characters" placeholder="SECRET CODE" maxlength="20" /><button type="submit">Check</button></div><p id="missionHint">Ask the team at this stop for the secret code.</p><p id="missionMessage" class="form-message" role="status"></p></form>
     </section>
 
     <section id="reward" class="screen reward">
-      <div class="sparkles">✦ ✧ ✦</div><p class="eyebrow">TREASURE QUEST COMPLETE</p><h2>Your souvenir<br />is waiting!</h2>
-      <img class="booty-logo" src="island-booty-logo.png" alt="Island Booty — Caribbean Treasures" />
-      <div class="voucher"><span id="voucherStatus">READY TO CLAIM TODAY</span><strong id="rewardCode">IT-0000</strong><div class="voucher-lines"></div><p>Show this live screen to the Island Booty team to receive your souvenir.</p><small>One reward per device · While supplies last · Staff validation required</small></div>
-      <p class="live-note"><i></i> <span id="claimState">Live claim screen</span></p>
+      <p class="eyebrow">Treasure Quest complete</p>
+      <h2 id="rewardHeading" tabindex="-1">Claim your souvenir</h2>
+      <div class="voucher">
+        <span id="voucherStatus" role="status">Ready to claim</span>
+        <p id="rewardInstruction">Show this screen at the Island Booty checkout for your surprise souvenir.</p>
+        <div class="claim-reference">
+          <span>Claim reference</span>
+          <strong id="rewardCode"></strong>
+        </div>
+        <small>One reward per device · While supplies last</small>
+      </div>
       <button id="claimButton" class="primary staff-action" type="button">Staff: mark souvenir as claimed</button>
+      <figure class="route-photo route-photo--wide reward-counter">
+        <button class="route-photo-button" type="button" aria-label="Enlarge the Island Booty counter photo" aria-haspopup="dialog">
+          <img src="route-photos/island-booty-counter.jpg" alt="Wooden checkout counter inside Island Booty" width="576" height="1024" loading="lazy" decoding="async" />
+        </button>
+        <figcaption>Island Booty checkout counter</figcaption>
+      </figure>
+      <img class="booty-logo" src="island-booty-logo.png" alt="Island Booty — Caribbean Treasures" />
       <button id="finishButton" class="quiet" type="button">Close</button>
     </section>
   </main>
 
   <dialog id="termsDialog" class="legal-dialog"><button class="dialog-close" data-close type="button" aria-label="Close">×</button><h2>Treasure Quest terms</h2><p>Participation is optional and does not require a purchase. Ask the Diamonds International team for the free charm and bracelet during your visit. To claim the final souvenir, complete the participating stops and present the live completion screen to Island Booty staff. The final souvenir is limited to one per person/device, requires staff validation and is available while supplies last.</p><p>Free Wi-Fi is a separate service managed by the venue and is not activated or controlled by this page.</p><small>Working version for operational and legal approval before launch.</small></dialog>
   <dialog id="privacyDialog" class="legal-dialog"><button class="dialog-close" data-close type="button" aria-label="Close">×</button><h2>Privacy notice</h2><p>This experience does not request your name, email address or telephone number. It stores mission progress, a random claim reference and claim status locally on this device so the experience can continue if the page reloads.</p><p>The QR/NFC link only opens this web experience. It does not connect your device to Wi-Fi or read information from your phone.</p><small>Working version for operational and legal approval before launch.</small></dialog>
-  <script src="app.js?v=6"></script>
+  <dialog id="routePhotoDialog" class="route-photo-dialog" aria-labelledby="routePhotoCaption">
+    <button class="dialog-close" data-close type="button" aria-label="Close photo">×</button>
+    <figure>
+      <img id="routePhotoEnlarged" alt="" />
+      <figcaption id="routePhotoCaption"></figcaption>
+    </figure>
+  </dialog>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
